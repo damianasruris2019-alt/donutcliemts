@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05060a">
+  <meta name="description" content="A space-themed directory of Minecraft 1.21.11 PvP and utility client listings, downloads, and setup guides.">
+  <title>Donut Clients — Cheat the Meta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="space-dust" aria-hidden="true"></div>
+  <div class="cursor-aura" aria-hidden="true"></div>
+  <div class="cursor-orbit" aria-hidden="true"><span></span></div>
+  <header class="topbar wrap">
+    <a class="brand" href="#top" aria-label="Donut Clients home"><span class="brand-mark">D</span><span>DONUT<span class="brand-muted">CLIENTS</span></span></a>
+    <nav aria-label="Main navigation"><a class="nav-active" href="#catalog">Clients</a><a href="#guides">Setup</a><a href="#faq">FAQ</a></nav>
+    <a class="top-cta" href="#catalog">Explore the roster <span>↗</span></a>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow welcome-line"><span class="pulse"></span> WELCOME TO THE ARENA <i></i> MINECRAFT 1.21.11</div>
+        <h1>CHEAT THE META.<br><span>TAKE THE EDGE.</span></h1>
+        <blockquote class="hero-quote"><p>“Every lobby is a new frontier.”</p><cite>DONUT FIELD NOTES <span>— 01</span></cite></blockquote>
+        <p class="hero-intro">PvP and utility client listings for players who like to change the rules of the match. Find a build, grab the JAR, and set up your Fabric profile.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#catalog">Choose your client <span>↓</span></a><a class="button button-quiet" href="#guides">Quick setup <span>↗</span></a></div>
+      </div>
+      <div class="hero-art" aria-label="A glowing ringed planet floating in a starfield">
+        <div class="space-orbit orbit-a"></div><div class="space-orbit orbit-b"></div>
+        <div class="planet"><span class="planet-glow"></span><span class="planet-crater crater-a"></span><span class="planet-crater crater-b"></span><span class="planet-crater crater-c"></span></div>
+        <span class="planet-ring"></span><span class="planet-satellite"></span>
+        <div class="float-tag tag-top"><span class="tag-dot green"></span> 07 CLIENTS</div><div class="float-tag tag-bottom"><span class="tag-dot purple"></span> NEW ADVANTAGE</div>
+      </div>
+      <div class="hero-stats"><div><strong>07</strong><span>CLIENT LISTINGS</span></div><div><strong>1.21.11</strong><span>MINECRAFT JAVA</span></div><div><strong>FREE</strong><span>NO CHECKOUT</span></div></div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading"><div><div class="eyebrow">THE ROSTER</div><h2>Pick your playstyle</h2><p>Browse the PvP and utility lineup.</p></div><div class="count-pill"><span class="pulse"></span> <b id="result-count">7</b> CLIENTS</div></div>
+      <div class="catalog-controls"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search clients..." aria-label="Search clients"></label><div class="filters" role="group" aria-label="Filter clients"><button class="filter active" data-filter="all">All builds</button><button class="filter" data-filter="pvp">PvP</button><button class="filter" data-filter="utility">Utility</button></div></div>
+      <div class="client-grid" id="client-grid" aria-live="polite"></div>
+      <div class="empty-state glass" id="empty-state" hidden>No client matched. Try a shorter search.</div>
+      <p class="catalog-note">Descriptions summarize public client listings. The supplied JARs share the same embedded Fabric mod identity and core payload.</p>
+    </section>
+
+    <section class="guide-section" id="guides">
+      <div class="section-heading"><div><div class="eyebrow">QUICK START</div><h2>From download to lobby</h2><p>Three simple steps to get set up.</p></div></div>
+      <div class="guide-grid">
+        <article class="guide-card glass"><div class="guide-number">01</div><div class="guide-icon">⌘</div><h3>Install Fabric Loader</h3><p>Install the Fabric profile for Minecraft 1.21.11.</p><a href="https://fabricmc.net/use/installer/" target="_blank" rel="noreferrer">Get the Fabric installer <span>↗</span></a></article>
+        <article class="guide-card glass"><div class="guide-number">02</div><div class="guide-icon">↓</div><h3>Download a client</h3><p>Choose a build from the roster and use its download button.</p><a href="#catalog">Browse the roster <span>↓</span></a></article>
+        <article class="guide-card glass" id="install"><div class="guide-number">03</div><div class="guide-icon">⇢</div><h3>Drop it in mods</h3><p>Move the JAR into your Minecraft mods folder, then launch the Fabric profile.</p><a href="#install-steps">Find your mods folder <span>↓</span></a></article>
+      </div>
+      <div class="install-panel glass" id="install-steps"><div><div class="eyebrow">MODS FOLDER</div><h3>Choose your platform</h3><p>Add the downloaded JAR to the matching Minecraft folder.</p></div><div class="path-list"><div><span>Windows</span><code>%appdata%\.minecraft\mods</code></div><div><span>macOS</span><code>~/Library/Application Support/minecraft/mods</code></div><div><span>Linux</span><code>~/.minecraft/mods</code></div></div></div>
+    </section>
+
+    <section class="faq-section" id="faq"><div class="section-heading"><div><div class="eyebrow">LAST CHECKPOINT</div><h2>Before you launch</h2></div></div><div class="faq-grid"><details class="glass"><summary>Are the downloads free?</summary><p>Yes. The downloads on this page are offered at no charge.</p></details><details class="glass"><summary>Which Minecraft version?</summary><p>The client filenames are labeled for Minecraft 1.21.11.</p></details><details class="glass"><summary>Where do I install a client?</summary><p>Put the JAR in your Minecraft <code>mods</code> folder and launch the matching Fabric profile.</p></details><details class="glass"><summary>Can custom clients get me banned?</summary><p>Third-party clients may break a server's rules. Check the rules for the server you play on.</p></details></div></section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="#top"><span class="brand-mark">D</span><span>DONUT<span class="brand-muted">CLIENTS</span></span></a><span>Use at your own risk · Independent fan project</span><a href="#top">Back to orbit ↑</a></footer>
+</body>
+</html>
