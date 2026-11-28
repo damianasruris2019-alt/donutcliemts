@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="A dark glassy Minecraft 1.21.11 client catalog with file details, hashes, and installation notes.">
+  <title>Donut Clients — Guides & Downloads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="#top" aria-label="Donut Clients home"><span class="brand-mark">D</span><span>DONUT<span class="brand-muted">CLIENTS</span></span></a>
+    <nav aria-label="Main navigation"><a class="nav-active" href="#guides">Guides</a><a href="#catalog">Clients</a><a href="#safety">File checks</a></nav>
+    <a class="top-cta" href="#catalog">Browse files <span>↗</span></a>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> FABRIC · MINECRAFT 1.21.11</div>
+        <h1>Play your way.<br><span>Know what you install.</span></h1>
+        <p class="hero-intro">Client notes, setup steps, and the files shared for this collection. Every download is free. File sizes and hashes are listed as provided.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#catalog">Explore clients <span>↓</span></a><a class="button button-quiet" href="#install">Read install guide <span>↗</span></a></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract glowing donut illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="donut"><div class="donut-hole"></div><i class="sprinkle s1"></i><i class="sprinkle s2"></i><i class="sprinkle s3"></i><i class="sprinkle s4"></i><i class="sprinkle s5"></i></div>
+        <div class="float-tag tag-top"><span class="tag-dot green"></span> 07 FILES</div><div class="float-tag tag-bottom"><span class="tag-dot purple"></span> FREE DOWNLOADS</div>
+      </div>
+      <div class="hero-stats">
+        <div><strong>07</strong><span>CLIENT FILES</span></div><div><strong>6.1 <small>MiB</small></strong><span>PER FILE · APPROX.</span></div><div><strong>100%</strong><span>FREE TO DOWNLOAD</span></div>
+      </div>
+    </section>
+
+    <section class="notice glass" id="safety">
+      <div class="notice-icon">!</div><div class="notice-copy"><strong>Scan status: not verified</strong><span>The supplied JARs failed a basic archive integrity check. No VirusTotal or RatScanner clean result is available for these files.</span></div>
+      <div class="scan-links"><a href="https://www.virustotal.com/gui/home/upload" target="_blank" rel="noreferrer">VirusTotal ↗</a><a href="https://ratscanner.org/" target="_blank" rel="noreferrer">RatScanner ↗</a></div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading"><div><div class="eyebrow">THE COLLECTION</div><h2>Client directory</h2><p>Pick a file to view its size and SHA-256 fingerprint.</p></div><div class="count-pill"><span class="pulse"></span> <b id="result-count">7</b> FILES</div></div>
+      <div class="catalog-controls"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search clients..." aria-label="Search client files"></label><div class="filters" role="group" aria-label="Filter clients"><button class="filter active" data-filter="all">All clients</button><button class="filter" data-filter="pvp">PvP</button><button class="filter" data-filter="utility">Utility</button></div></div>
+      <div class="client-grid" id="client-grid" aria-live="polite"></div>
+      <div class="empty-state glass" id="empty-state" hidden>No clients match that search. Try another name.</div>
+      <p class="catalog-footnote">Downloads are the original user-supplied files. File sizes are exact; no padding or randomized size labels.</p>
+    </section>
+
+    <section class="guide-section" id="guides">
+      <div class="section-heading"><div><div class="eyebrow">QUICK START</div><h2>Guides for getting set up</h2><p>Keep each step simple, and check the file before running it.</p></div></div>
+      <div class="guide-grid">
+        <article class="guide-card glass"><div class="guide-number">01</div><div class="guide-icon">⌘</div><h3>Install Fabric Loader</h3><p>Choose the Minecraft version that matches the client file, then install Fabric Loader with the official installer.</p><a href="https://fabricmc.net/use/installer/" target="_blank" rel="noreferrer">Fabric installer <span>↗</span></a></article>
+        <article class="guide-card glass"><div class="guide-number">02</div><div class="guide-icon">▣</div><h3>Check the JAR</h3><p>Scan the file with VirusTotal or RatScanner and compare its SHA-256 hash with the listing. A scan result is a signal, not a guarantee.</p><a href="#safety">Open file checks <span>↓</span></a></article>
+        <article class="guide-card glass" id="install"><div class="guide-number">03</div><div class="guide-icon">⇢</div><h3>Place it in mods</h3><p>If you choose to use it, put the JAR in your Minecraft <code>mods</code> folder and launch the matching Fabric profile.</p><a href="#install-steps">View folder paths <span>↓</span></a></article>
+      </div>
+      <div class="install-panel glass" id="install-steps"><div><div class="eyebrow">MODS FOLDER</div><h3>Where to put a client JAR</h3><p>Use the folder for your operating system. If the file fails to open as an archive, do not install it.</p></div><div class="path-list"><div><span>Windows</span><code>%appdata%\.minecraft\mods</code></div><div><span>macOS</span><code>~/Library/Application Support/minecraft/mods</code></div><div><span>Linux</span><code>~/.minecraft/mods</code></div></div></div>
+    </section>
+
+    <section class="faq-section"><div class="section-heading"><div><div class="eyebrow">GOOD TO KNOW</div><h2>Before you download</h2></div></div><div class="faq-grid"><details class="glass"><summary>Are the downloads free?</summary><p>Yes. These files are provided here at no charge.</p></details><details class="glass"><summary>Are the files confirmed safe?</summary><p>No. They have not been verified as clean. The supplied files also failed a basic ZIP/JAR archive integrity check. Scan them yourself and do not run files you cannot verify.</p></details><details class="glass"><summary>Why show SHA-256 hashes?</summary><p>A hash identifies the exact bytes in each file. If the downloaded file has a different hash, it is not identical to the copy listed here.</p></details><details class="glass"><summary>Can custom clients get me banned?</summary><p>They may violate a server's rules. Check the server rules before using third-party clients or modifications.</p></details></div></section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="#top"><span class="brand-mark">D</span><span>DONUT<span class="brand-muted">CLIENTS</span></span></a><span>Independent fan project · Minecraft is a trademark of Microsoft.</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
