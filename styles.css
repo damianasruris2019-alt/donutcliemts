@@ -218,4 +218,21 @@ body{position:relative;isolation:isolate}
 .review-attribution{color:#8294aa;font-size:8px;letter-spacing:.015em}
 @media(max-width:620px){.community-grid{grid-template-columns:1fr}.community-review{min-height:0}.review-example{padding:12px}}
 .client-logo{object-fit:contain;padding:4px;background:#080b12}
+.client-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0 0}
+.client-title h3{margin:0;min-width:0}
+.api-required{flex:0 0 auto;padding:5px 8px;border:1px solid #f5c84b55;border-radius:999px;background:#f5c84b13;color:#ffd76a;font:700 8px/1.2 var(--display);letter-spacing:.025em;white-space:nowrap}
+.version-row{display:flex;align-items:center;gap:8px;margin:3px 0 14px;padding:9px 0;border-top:1px solid #ffffff10;border-bottom:1px solid #ffffff10}
+.version-label{margin-right:auto;color:#929daf;font:600 8px var(--display);letter-spacing:.1em}
+.version-download{display:inline-flex;align-items:center;min-height:27px;padding:0 11px;border:1px solid #a9ceff38;border-radius:8px;background:#9bc8ff12;color:#e0efff;font:700 10px var(--display);text-decoration:none;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.version-download:hover{transform:translateY(-1px);border-color:#a9ceff80;background:#9bc8ff24}
+.version-download:focus-visible{outline:2px solid #8fc8ff;outline-offset:3px}
+@media(max-width:520px){.client-title{align-items:flex-start;flex-direction:column;gap:6px}.api-required{align-self:flex-start}}
+.cursor-orbit{width:31px;height:31px;border:0;border-radius:50%;mix-blend-mode:normal;box-shadow:none;background:transparent;filter:drop-shadow(0 0 8px #67baff55)}
+.cursor-orbit::before{content:"";position:absolute;inset:1px;border-radius:50%;background:conic-gradient(from 22deg,#ffe0a8 0deg,#ff99c6 80deg,#aa91ff 165deg,#77d8ff 250deg,#ffe0a8 360deg);-webkit-mask:radial-gradient(circle,transparent 0 38%,#000 43%);mask:radial-gradient(circle,transparent 0 38%,#000 43%);animation:cursor-donut-turn 12s linear infinite}
+.cursor-orbit::after{content:"";position:absolute;inset:8px;border:1px solid #c78962;border-radius:50%;opacity:.8}
+.cursor-orbit span{left:21px;top:4px;width:5px;height:2px;border-radius:3px;background:#fff3bd;box-shadow:-11px 16px 0 #fff3bd,-4px 20px 0 #8fe2ff;transform:rotate(-28deg)}
+.cursor-aura{background:radial-gradient(circle,#69b6ff20 0%,#ff9ec711 34%,transparent 70%);filter:blur(3px)}
+.cursor-hover .cursor-orbit{border:0;box-shadow:none;filter:drop-shadow(0 0 12px #8fc8ff9c)}
+.cursor-down .cursor-orbit{filter:drop-shadow(0 0 4px #ffbf7980)}
+@keyframes cursor-donut-turn{to{transform:rotate(360deg)}}
 
