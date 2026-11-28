@@ -134,3 +134,15 @@ body:after{z-index:-3;background:radial-gradient(ellipse at 77% 22%,rgba(92,100,
 
 body{position:relative;isolation:isolate}
 
+/* Animated DonutSMP fan mark */
+.brand{gap:11px}
+.brand-logo-shell{position:relative;width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;isolation:isolate}
+.brand-logo-orbit{position:absolute;inset:2px;border:1px solid rgba(243,168,200,.38);border-radius:50%;transform:rotateX(66deg);animation:donut-orbit 5s ease-in-out infinite}
+.brand-logo-orbit::after{content:"";position:absolute;right:2px;top:4px;width:5px;height:5px;border-radius:50%;background:#fff0cc;box-shadow:0 0 10px #f3a8c8}
+.donut-emblem{position:relative;z-index:1;width:30px;height:30px;filter:drop-shadow(0 0 10px #f3a8c855);animation:donut-roll 12s linear infinite}
+.brand-copy{display:grid;gap:4px}
+.brand-wordmark{font:700 13px/1 var(--display);letter-spacing:.1em;color:var(--text)}
+.brand-copy small{font:600 7px/1 var(--font);letter-spacing:.14em;color:#aaa8b8}
+@keyframes donut-roll{to{transform:rotate(360deg)}}
+@keyframes donut-orbit{0%,100%{transform:rotateX(66deg) rotateZ(-12deg) scaleX(.96)}50%{transform:rotateX(66deg) rotateZ(12deg) scaleX(1.08)}}
+

@@ -8,7 +8,7 @@ const clients = [
     description: 'Item-duplication utility listing built around inventory desync and packet-sync claims. The reference catalog marks its method patched.'
   },
   {
-    name: 'KryptonClient', file: 'KryptonClient1.21.11.jar', kind: 'utility', logo: 'assets/logos/krypton.jpg',
+    name: 'KryptonClient', file: 'KryptonClient 1.21.11.jar', kind: 'utility', logo: 'assets/logos/krypton.jpg',
     description: 'Base-finding profile with coordinate overlays, entity rendering, and chunk-activity logging.'
   },
   {
