@@ -217,4 +217,5 @@ body{position:relative;isolation:isolate}
 .review-example p{margin:7px 0 5px;color:#d5deeb;font-size:11px;line-height:1.55}
 .review-attribution{color:#8294aa;font-size:8px;letter-spacing:.015em}
 @media(max-width:620px){.community-grid{grid-template-columns:1fr}.community-review{min-height:0}.review-example{padding:12px}}
+.client-logo{object-fit:contain;padding:4px;background:#080b12}
 
