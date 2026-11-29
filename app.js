@@ -212,3 +212,19 @@ shareButton?.addEventListener('click', async () => {
   }
 });
 copyButton?.addEventListener('click', copyShareLink);
+
+const titleText = document.title;
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && titleText.length > 1) {
+  let titleIndex = 1;
+  document.title = titleText.slice(0, titleIndex);
+  const typeTabTitle = () => {
+    if (document.hidden) {
+      window.setTimeout(typeTabTitle, 250);
+      return;
+    }
+    titleIndex += 1;
+    document.title = titleText.slice(0, titleIndex);
+    if (titleIndex < titleText.length) window.setTimeout(typeTabTitle, 48);
+  };
+  window.setTimeout(typeTabTitle, 48);
+}
