@@ -266,3 +266,34 @@ body{position:relative;isolation:isolate}
 @media(max-width:700px){.community-share{display:block;padding:23px}.community-actions{display:flex;flex-direction:row;margin-top:18px}.client-logo.logo-wide{width:72px;flex-basis:72px}.client-logo,.client-symbol{width:48px;height:48px;flex-basis:48px}.client-logo.logo-wide{width:68px;flex-basis:68px}.hero-logo{filter:drop-shadow(0 0 24px #187aff48)}}
 @media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;transition:none}.cursor-orbit::before{animation:none}}
 
+/* Match the palette and shape of the blue donut mark */
+:root{--brand-blue:#2f80ff;--brand-ice:#d9edff;--brand-cyan:#76d6ff;--purple:#4b91f5;--pink:#75cfff;--green:#70d7ff;--bg:#050a13;--space-black:#050a13;--space-accent:#c9e5ff;--space-lilac:#92bdff}
+body{background:radial-gradient(ellipse at 72% 8%,#10346a52 0,transparent 36%),radial-gradient(ellipse at 14% 26%,#0d234544 0,transparent 40%),#050a13}
+.hero h1 span{background:linear-gradient(100deg,#eaf5ff 0%,#8fcaff 45%,#3e88ff 100%);background-clip:text;color:transparent}
+.brand-muted{color:#8bc8ff}
+.hero-logo-glow{background:radial-gradient(circle,#2585ff44 0%,#58caff20 38%,transparent 72%)}
+.hero-art .space-orbit{border-color:#7fc2ff30}
+.top-cta:hover,.filter:hover{border-color:#7bc2ff72}
+.button-primary,.community-actions .button-primary{background:linear-gradient(110deg,#edf7ff,#b7dcff 55%,#72b8ff);color:#071525;border-color:#e8f5ff;box-shadow:0 8px 28px #398dff30}
+.download-link{background:linear-gradient(110deg,#f6fbff,#c9e6ff 54%,#70baff);border-color:#d4edff;color:#08172a;box-shadow:0 7px 24px #3288ff35}
+.download-link:hover{color:#08172a;box-shadow:0 11px 32px #398dff66}
+.client-card:hover{border-color:#88caff70;box-shadow:0 20px 52px #0008,0 0 34px #388aff20}
+.community-share{border-color:#8dcaff2a;background:linear-gradient(140deg,#0e1c30ed,#0a101beF);box-shadow:0 18px 50px #0005, inset 0 1px #d9edff08}
+.community-share::before{background:radial-gradient(500px circle at 0% 0%,#378cff22,transparent 65%)}
+.community-share h3{color:#f0f7ff}
+.community-icon{border-color:#81bfff40;background:#418cff1c;color:#cce7ff}
+.filter.active{border-color:#75b8ff85;background:#328bff2b;color:#f4faff}
+.cursor-orbit{width:28px;height:28px;filter:drop-shadow(0 0 9px #3990ff88)}
+.cursor-orbit::before{background:conic-gradient(from -25deg,#f3c48b 0 13%,#64bbff 18% 42%,#267bff 48% 72%,#82dfff 77% 91%,#f3c48b 96%);animation-duration:9s}
+.cursor-orbit::after{inset:8px;border:2px solid #c98c5c;opacity:.82}
+.cursor-orbit span{background:#f6d89c;box-shadow:-11px 15px 0 #dff4ff,-3px 21px 0 #79caff}
+.cursor-hover .cursor-orbit{filter:drop-shadow(0 0 13px #4b9dffb0)}
+.cursor-aura{background:radial-gradient(circle,#318fff26 0%,#70d7ff12 40%,transparent 72%)}
+.client-logo{object-fit:contain;padding:4px;border:1px solid #84bdff38;border-radius:14px;background:linear-gradient(145deg,#10233c,#070d17);box-shadow:0 8px 21px #0005,inset 0 0 0 1px #ffffff08}
+.client-logo.logo-crop{object-fit:cover;padding:0;background:#03050a}
+.client-logo.logo-wide{width:88px;flex-basis:88px;padding:6px 8px}
+.client-card:hover .client-logo{border-color:#91cfff80;filter:drop-shadow(0 0 8px #2f80ff42)}
+.scroll-reveal{transition-duration:.82s}
+@media(max-width:700px){.client-logo.logo-wide{width:72px;flex-basis:72px}}
+@media(prefers-reduced-motion:reduce){.cursor-orbit::before{animation:none}}
+
