@@ -28,7 +28,7 @@ const clients = [
     tags: ['Chunk radar', 'Basefinding', 'Storage highlights']
   },
   {
-    name: 'VapeV4', file: 'VapeV4 1.21.11.jar', kind: 'pvp', logo: logoData.vape,
+    name: 'VapeV4', file: 'VapeV4 1.21.11.jar', kind: 'pvp', logo: logoData.vape, logoClass: 'logo-wide',
     description: 'PvP ghost-client profile centered on combat modules and fight overlays. Vape lists 1.21.11 support for its Fabric Vanilla build.',
     tags: ['PvP', 'Combat HUD', 'Fabric listing']
   },
@@ -41,6 +41,11 @@ const clients = [
     name: 'CorzClient', file: 'CorzClient 1.21.11.jar', kind: 'pvp', logo: logoData.corz,
     description: 'Building and PvP listing with schematic projections, ghost-block placement guides, and combat overlays.',
     tags: ['Schematics', 'Building guide', 'PvP combat']
+  },
+  {
+    name: 'TokenLogIn Demo', file: 'Demo entry · no JAR download', kind: 'utility', demo: true,
+    description: 'Fictional demo listing only. It does not sign in to Minecraft or accept or process account tokens. Never paste a session token into third-party tools.',
+    tags: ['Demo only', 'No sign-in', 'No token handling']
   }
 ];
 
@@ -66,16 +71,17 @@ function render() {
     <article class="client-card glass" style="--card-index:${index}">
       <div class="card-top">
         ${client.logo
-          ? `<img class="client-logo" src="${client.logo}" alt="${client.name} logo" loading="lazy" decoding="async">`
+          ? `<img class="client-logo ${client.logoClass || ''}" src="${client.logo}" alt="${client.name} logo" loading="lazy" decoding="async">`
           : `<div class="client-symbol" aria-hidden="true">${client.name.slice(0, 1)}</div>`}
         <span class="category ${client.kind}">${client.kind}</span>
       </div>
-      <h3>${client.name}</h3>
+      <div class="client-title"><h3>${client.name}</h3><span class="api-required ${client.demo ? 'api-demo' : ''}">${client.demo ? 'DEMO ONLY' : 'Fabric API required'}</span></div>
       <div class="filename">${client.file}</div>
       <p class="client-description">${client.description}</p>
       <div class="feature-tags" aria-label="Listing features">${client.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
-      <div class="card-bottom"><span class="client-version">MC 1.21.11 <i></i> FREE</span>
-        <a class="download-link" href="downloads/${encodeURIComponent(client.file)}" download aria-label="Download ${client.name}">Download <span>↓</span></a>
+      <div class="version-row">${client.demo ? '<span class="version-label">NO REAL DOWNLOAD</span><span class="version-demo">DEMO</span>' : `<span class="version-label">DOWNLOAD VERSION</span><a class="version-download" href="downloads/${encodeURIComponent(client.file)}" download aria-label="Download ${client.name} for Minecraft 1.21.11">1.21.11</a>`}</div>
+      <div class="card-bottom"><span class="client-version">${client.demo ? 'DEMO' : 'FREE · FABRIC'}</span>
+        ${client.demo ? '<span class="download-disabled">No download</span>' : `<a class="download-link" href="downloads/${encodeURIComponent(client.file)}" download aria-label="Download ${client.name}">Download <span>↓</span></a>`}
       </div>
     </article>`).join('');
 }
@@ -123,6 +129,20 @@ if ('IntersectionObserver' in window) {
 
 const pointerFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  const revealItems = document.querySelectorAll('.catalog-section, .guide-section, .faq-section, .community-section');
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    });
+  }, { threshold: .12, rootMargin: '0px 0px -36px 0px' });
+  revealItems.forEach(item => {
+    item.classList.add('scroll-reveal');
+    revealObserver.observe(item);
+  });
+}
 if (pointerFine && !reduceMotion) {
   const ring = document.querySelector('.cursor-orbit');
   const aura = document.querySelector('.cursor-aura');

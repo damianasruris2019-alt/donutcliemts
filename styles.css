@@ -235,4 +235,34 @@ body{position:relative;isolation:isolate}
 .cursor-hover .cursor-orbit{border:0;box-shadow:none;filter:drop-shadow(0 0 12px #8fc8ff9c)}
 .cursor-down .cursor-orbit{filter:drop-shadow(0 0 4px #ffbf7980)}
 @keyframes cursor-donut-turn{to{transform:rotate(360deg)}}
+.api-required.api-demo{border-color:#93bfff30;background:#91caff10;color:#b9d7fb}
+.version-demo{display:inline-flex;align-items:center;min-height:27px;padding:0 11px;border:1px solid #93bfff30;border-radius:8px;color:#afc8e5;font:700 9px var(--display);letter-spacing:.08em}
+.download-disabled{color:#9ca9ba;font:600 9px var(--display);letter-spacing:.05em}
+
+/* Refined blue donut identity */
+.community-grid{grid-template-columns:1fr;align-items:stretch}
+.community-share{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 28px;padding:26px 30px}
+.community-share>.eyebrow,.community-share>h3,.community-share>p:not(.share-status){grid-column:1}
+.community-actions{grid-column:2;grid-row:1 / span 3;flex-direction:row;align-self:center;margin:0 20px 0 0}
+.community-share .share-status{grid-column:1;grid-row:4}
+.community-share h3{max-width:630px;font-size:clamp(22px,2.8vw,30px)}
+.community-share>p:not(.share-status){max-width:580px}
+.cursor-orbit{width:29px;height:29px;filter:drop-shadow(0 0 9px #378cff78)}
+.cursor-orbit::before{background:conic-gradient(from -20deg,#ffd7a0 0deg,#53a6ff 62deg,#2f78ff 155deg,#70d4ff 248deg,#bca2ff 310deg,#ffd7a0 360deg);animation-duration:16s}
+.cursor-orbit::after{inset:7px;border-color:#d19a6b;opacity:.7}
+.cursor-orbit span{background:#fff1c0;box-shadow:-11px 15px 0 #fff1c0,-3px 21px 0 #7bd4ff}
+.cursor-hover .cursor-orbit::before{animation-duration:5s}
+.cursor-aura{width:78px;height:78px;background:radial-gradient(circle,#398bff25 0%,#80d9ff12 38%,transparent 72%)}
+.client-logo{width:52px;height:52px;flex-basis:52px;padding:5px;border-radius:15px;border-color:#97c9ff2d;background:linear-gradient(145deg,#122033,#090d15);box-shadow:0 7px 20px #0005, inset 0 0 0 1px #ffffff08}
+.client-logo.logo-wide{width:82px;flex-basis:82px;padding:6px 7px}
+.client-symbol{width:52px;height:52px;flex-basis:52px}
+.client-card:hover .client-logo{border-color:#9cd3ff70;filter:drop-shadow(0 0 8px #388cff35)}
+.hero-logo-glow{background:radial-gradient(circle,#328cff3a 0%,#5fcfff18 38%,transparent 72%);filter:blur(9px)}
+.hero-logo{filter:drop-shadow(0 0 36px #187aff54);animation-duration:10s}
+.scroll-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.75,.25,1),transform .7s cubic-bezier(.2,.75,.25,1)}
+.scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
+.section-heading h2{letter-spacing:-.045em}
+.glass{backdrop-filter:blur(18px) saturate(1.12)}
+@media(max-width:700px){.community-share{display:block;padding:23px}.community-actions{display:flex;flex-direction:row;margin-top:18px}.client-logo.logo-wide{width:72px;flex-basis:72px}.client-logo,.client-symbol{width:48px;height:48px;flex-basis:48px}.client-logo.logo-wide{width:68px;flex-basis:68px}.hero-logo{filter:drop-shadow(0 0 24px #187aff48)}}
+@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;transition:none}.cursor-orbit::before{animation:none}}
 
