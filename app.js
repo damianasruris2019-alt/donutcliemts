@@ -215,16 +215,27 @@ copyButton?.addEventListener('click', copyShareLink);
 
 const titleText = document.title;
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && titleText.length > 1) {
-  let titleIndex = 1;
-  document.title = titleText.slice(0, titleIndex);
-  const typeTabTitle = () => {
+  let titleIndex = 0;
+  let deleting = false;
+  document.title = '';
+  const animateTabTitle = () => {
     if (document.hidden) {
-      window.setTimeout(typeTabTitle, 250);
+      window.setTimeout(animateTabTitle, 250);
       return;
     }
-    titleIndex += 1;
+    titleIndex += deleting ? -1 : 1;
     document.title = titleText.slice(0, titleIndex);
-    if (titleIndex < titleText.length) window.setTimeout(typeTabTitle, 48);
+    if (!deleting && titleIndex >= titleText.length) {
+      deleting = true;
+      window.setTimeout(animateTabTitle, 1400);
+      return;
+    }
+    if (deleting && titleIndex <= 0) {
+      deleting = false;
+      window.setTimeout(animateTabTitle, 500);
+      return;
+    }
+    window.setTimeout(animateTabTitle, deleting ? 34 : 58);
   };
-  window.setTimeout(typeTabTitle, 48);
+  window.setTimeout(animateTabTitle, 90);
 }
